@@ -5,78 +5,78 @@ import {
   TextInput,
   TouchableOpacity,
   StyleSheet,
-  ActivityIndicator,
-  KeyboardAvoidingView,
-  Platform,
-  Alert,
+ActivityIndicator,
+KeyboardAvoidingView,
+Platform,
+Alert,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useAuthStore } from "../../store/useAuthStore";
 
 export default function LoginScreen({ navigation }) {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const { login, loading } = useAuthStore();
+const [email, setEmail] = useState("");
+const [password, setPassword] = useState("");
+const { login, loading } = useAuthStore();
 
-  const handleLogin = async () => {
+const handleLogin = async () => {
     if (!email || !password) {
-      Alert.alert("Missing Fields", "Please enter both email and password.");
-      return;
+    Alert.alert("Missing Fields", "Please enter both email and password.");
+    return;
     }
     const success = await login(email, password);
     if (!success) {
-      Alert.alert("Login Failed", useAuthStore.getState().error || "Invalid credentials.");
+    Alert.alert("Login Failed", useAuthStore.getState().error || "Invalid credentials.");
     }
-  };
+};
 
-  return (
+return (
     <KeyboardAvoidingView
-      style={styles.container}
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
+    style={styles.container}
+    behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
-      <View style={styles.header}>
+    <View style={styles.header}>
         <View style={styles.logoBox}>
-          <Ionicons name="location" size={42} color="#FFFFFF" />
+        <Ionicons name="location" size={42} color="#FFFFFF" />
         </View>
         <Text style={styles.title}>SpotBack</Text>
         <Text style={styles.subtitle}>Lost it? Spot it. Get it back.</Text>
-      </View>
+    </View>
 
-      <View style={styles.form}>
+    <View style={styles.form}>
         <Text style={styles.label}>Email</Text>
         <TextInput
-          style={styles.input}
-          placeholder="you@example.com"
-          value={email}
-          onChangeText={setEmail}
-          autoCapitalize="none"
-          keyboardType="email-address"
+        style={styles.input}
+        placeholder="you@example.com"
+        value={email}
+        onChangeText={setEmail}
+        autoCapitalize="none"
+        keyboardType="email-address"
         />
 
         <Text style={styles.label}>Password</Text>
         <TextInput
-          style={styles.input}
-          placeholder="••••••••"
-          value={password}
-          onChangeText={setPassword}
-          secureTextEntry
+        style={styles.input}
+        placeholder="••••••••"
+        value={password}
+        onChangeText={setPassword}
+        secureTextEntry
         />
 
         <TouchableOpacity
-          style={styles.button}
-          onPress={handleLogin}
-          disabled={loading}
+        style={styles.button}
+        onPress={handleLogin}
+        disabled={loading}
         >
-          {loading ? (
+        {loading ? (
             <ActivityIndicator color="#FFFFFF" />
-          ) : (
+        ) : (
             <Text style={styles.buttonText}>Log In</Text>
-          )}
+        )}
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={styles.linkBtn}
-          onPress={() => navigation.navigate("Register")}
+        style={styles.linkBtn}
+        onPress={() => navigation.navigate("Register")}
         >
         <Text style={styles.linkText}>
             Don't have an account? <Text style={styles.linkBold}>Sign Up</Text>
