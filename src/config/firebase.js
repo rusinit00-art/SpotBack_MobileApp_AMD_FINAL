@@ -3,12 +3,12 @@ import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_AUTH_DOMAIN",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID",
+  apiKey: "AIzaSyD7HfgcMdSDX-8VpLkuZfkvcOcdShB1Huc",
+  authDomain: "spotback-88063.firebaseapp.com",
+  projectId: "spotback-88063",
+  storageBucket: "spotback-88063.firebasestorage.app",
+  messagingSenderId: "606466961144",
+  appId: "1:606466961144:web:3cbda94e8f186ba2d7d50d",
 };
 
 const app = initializeApp(firebaseConfig);
