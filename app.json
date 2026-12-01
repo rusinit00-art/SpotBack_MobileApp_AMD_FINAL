@@ -1,15 +1,17 @@
 {
   "expo": {
-    "name": "SpotBack-mobile-app-AMDfinal",
-    "slug": "SpotBack-mobile-app-AMDfinal",
+    "name": "SpotBack",
+    "slug": "spotback",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.rusini.spotback"
     },
     "android": {
+      "package": "com.rusini.spotback",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -19,6 +21,21 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow SpotBack to access your photos to upload lost/found item images.",
+          "cameraPermission": "Allow SpotBack to use your camera to capture lost/found items."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow SpotBack to pin the item's GPS location."
+        }
+      ]
+    ]
   }
 }
