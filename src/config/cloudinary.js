@@ -1,22 +1,20 @@
 const CLOUD_NAME = "a1skfg6v";
 const UPLOAD_PRESET = "Spotback_preset";
 
-export const uploadImageToCloudinary = async (imageUri) => {
-  if (!imageUri) return null;
-
-  const data = new FormData();
-  data.append("file", {
-    uri: imageUri,
-    type: "image/jpeg",
-    name: "spotback_item.jpg",
-  });
-  data.append("upload_preset", UPLOAD_PRESET);
+export const uploadImageToCloudinary = async (imageBase64) => {
+  if (!imageBase64) return null;
 
   const response = await fetch(
     `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
     {
       method: "POST",
-      body: data,
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        file: `data:image/jpeg;base64,${imageBase64}`,
+        upload_preset: UPLOAD_PRESET,
+      }),
     }
   );
 

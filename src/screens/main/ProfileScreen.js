@@ -7,8 +7,8 @@ import { usePostStore } from "../../store/usePostStore";
 import PostCard from "../../components/PostCard";
 
 export default function ProfileScreen({ navigation }) {
-    const { user, userProfile, logout } = useAuthStore();
-    const { posts } = usePostStore();
+const { user, userProfile, logout } = useAuthStore();
+const { posts } = usePostStore();
 
     const myPosts = posts.filter((p) => p.userId === user?.uid);
 
